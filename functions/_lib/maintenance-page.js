@@ -1,0 +1,27 @@
+// Temporary Pages maintenance gate. Root middleware intercepts static files and
+// nested Pages Functions before they can fetch dictionary data. Revert the
+// maintenance commit to restore the original website; no DB writes occur here.
+const PAGE = "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"theme-color\" content=\"#f4f4fa\" media=\"(prefers-color-scheme: light)\">\n  <meta name=\"theme-color\" content=\"#0d0f19\" media=\"(prefers-color-scheme: dark)\">\n  <title>Haolei Dictionary — Maintenance</title>\n  <style>\n    :root {\n      color-scheme: light;\n      --bg: #f4f4fa;\n      --text: #141624;\n      --muted: #484c60;\n      --border: #d4d6e2;\n      font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n      background: var(--bg);\n      color: var(--text);\n    }\n    * { box-sizing: border-box; }\n    body { margin: 0; min-height: 100vh; }\n    .wrap { width: min(calc(100% - 48px), 720px); margin-inline: auto; }\n    header { border-bottom: 1px solid var(--border); }\n    header .wrap { display: flex; align-items: center; gap: 12px; padding-block: 22px; }\n    .brand-logo { display: block; width: 38px; height: 38px; flex: 0 0 38px; }\n    .brand-logo img { display: block; width: 38px; height: 38px; object-fit: contain; border-radius: 50%; }\n    .brand-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; min-width: 0; }\n    .brand { font: 600 1.6rem/1.1 Georgia, \"Times New Roman\", serif; letter-spacing: -.02em; }\n    .subtitle { color: var(--muted); font-size: .875rem; }\n    main { padding-block: clamp(56px, 12vh, 112px); }\n    .maintenance-icon { display: block; width: 28px; height: 28px; margin-bottom: 18px; color: var(--muted); animation: maintenance-turn 18s linear infinite; transform-origin: center; }\n    @keyframes maintenance-turn { to { transform: rotate(360deg); } }\n    @media (prefers-reduced-motion: reduce) { .maintenance-icon { animation: none; } }\n    h1 {\n      max-width: 16ch;\n      margin: 0 0 24px;\n      font: 600 clamp(2.15rem, 5.5vw, 3.1rem)/1.15 Georgia, \"Times New Roman\", serif;\n      letter-spacing: -.025em;\n    }\n    p { max-width: 48ch; margin: 0 0 16px; color: var(--muted); font-size: 1.03rem; line-height: 1.75; }\n    @media (max-width: 360px) { .wrap { width: calc(100% - 36px); } }\n    @media (prefers-color-scheme: dark) {\n      :root { color-scheme: dark; --bg: #0d0f19; --text: #e9eaf2; --muted: #b8bbcc; --border: #3f425a; }\n    }\n  </style>\n</head>\n<body>\n  <header>\n    <div class=\"wrap\">\n      <picture class=\"brand-logo\">\n        <source media=\"(prefers-color-scheme: dark)\" srcset=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEwAAABMCAIAAABI9cZ8AAAAi0lEQVR4nO3PsQ2DQAAEQTohdgXuvyQHBM5owCTA681qpI1PN8v6eudbpj+AhISELAZZCbISZCXISpCVICtBHvfZvj+769a9+5CQkJCQkJCQ809AQkKOQo4OEhISEhIS8s+R59ZG70NCQkJCQkJCzj8BCQl5FfmsICtBVoKsBFkJshJkJchKkJUgK+2TqrF/As7XOgAAAABJRU5ErkJggg==\">\n        <img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEwAAABMCAIAAABI9cZ8AAAAjElEQVR4nO3PsQ2DQAAEQXqiAhfh/mtwQOCMBkwCvN6sRtr4dLN8tm++ZfoDSEhIyGKQlSArQVaCrARZCbIS5HHr6/2zu27duw8JCQkJCQkJOf8EJCTkKOToICEhISEhIf8ceW5t9D4kJCQkJCQk5PwTkJCQV5HPCrISZCXISpCVICtBVoKsBFkJstIOy7A1Zx+J8r0AAAAASUVORK5CYII=\" width=\"38\" height=\"38\" alt=\"\">\n      </picture>\n      <div class=\"brand-meta\">\n        <span class=\"brand\">Haolei</span>\n        <span class=\"subtitle\">English–Mara Dictionary</span>\n      </div>\n    </div>\n  </header>\n  <main class=\"wrap\">\n    <svg class=\"maintenance-icon\" viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\" focusable=\"false\">\n      <circle cx=\"12\" cy=\"12\" r=\"7\"/>\n      <circle cx=\"12\" cy=\"12\" r=\"2.5\"/>\n      <path d=\"M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1m0-14.2L17 7M7 17l-2.1 2.1\"/>\n    </svg>\n    <h1>Temporarily unavailable</h1>\n    <p>Haolei Dictionary is temporarily under maintenance while we make some improvements.</p>\n    <p>We&rsquo;ll reopen when the work is complete. Thank you for your patience.</p>\n  </main>\n</body>\n</html>";
+const RETRY_AFTER = '3600';
+
+export function onRequest({ request }) {
+  const path = new URL(request.url).pathname;
+  const api = path === '/api' || path.startsWith('/api/') || path === '/web-api' || path.startsWith('/web-api/');
+  const headers = {
+    'Content-Type': api ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8',
+    'Cache-Control': 'no-store, max-age=0',
+    'Retry-After': RETRY_AFTER,
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer',
+  };
+  if (api) {
+    headers['Access-Control-Allow-Origin'] = '*';
+    headers['Access-Control-Expose-Headers'] = 'Retry-After';
+  } else {
+    headers['Content-Security-Policy'] = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+  }
+  const body = api
+    ? JSON.stringify({ error: 'Service temporarily unavailable', code: 'maintenance', message: 'Haolei Dictionary is temporarily under maintenance. Please try again later.' })
+    : PAGE;
+  return new Response(request.method === 'HEAD' ? null : body, { status: 503, headers });
+}

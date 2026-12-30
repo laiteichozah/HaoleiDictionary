@@ -1,0 +1,21 @@
+.dev.vars
+.wrangler/
+node_modules/
+
+docs/production-rollout-2026-12-29.md
+
+# Never commit deployment secrets or private data exports
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key
+*.p12
+*.zip
+.local-d1/
+worker/dictionary-data.json
+worker/seed.sql
+worker/seed_updated.sql

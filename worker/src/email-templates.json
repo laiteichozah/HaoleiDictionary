@@ -1,0 +1,99 @@
+{
+  "_readme": "Edit any subject/body/title/cta text below to customize or translate to Mara. Placeholders like {{name}} are substituted at send time — keep the {{...}} tokens but move/reorder the surrounding text freely. 'user' templates are sent to the affected admin account; 'admin' templates are sent as a heads-up copy to other admins/managers. \\n inside a body string becomes a line break. 'title' is an optional large heading shown under the greeting; 'cta' (optional) is a { text, url } primary button. Every email (automated and manual Feedback Inbox replies) renders through the same branded HTML shell in worker.js (renderEmailHtml) and is signed off with 'brand.signature' — edit the fields below to reskin/re-sign all outbound mail from one place.",
+
+  "brand": {
+    "site_name": "Haolei — English ⇄ Mara Dictionary",
+    "short_name": "Haolei",
+    "tagline": "English ⇄ Mara Dictionary",
+    "public_url": "https://dic.example.invalid",
+    "dashboard_url": "https://admindic.example.invalid",
+    "signature": "The Haolei Team"
+  },
+
+  "registered": {
+    "user": {
+      "subject": "Your {{site_name}} admin account request was received",
+      "title": "We've received your request",
+      "body": "Hi {{name}},\n\nThanks for requesting an admin account for {{site_name}}. Your request is now pending review by an administrator — you'll receive another email once it's approved.\n\nIf you didn't request this, you can safely ignore this email."
+    },
+    "admin": {
+      "subject": "New admin registration pending approval: {{email}}",
+      "body": "A new admin account registration is waiting for review.\n\nName: {{name}}\nEmail: {{email}}\n\nReview it in the dashboard: {{dashboard_url}}"
+    }
+  },
+
+  "approved": {
+    "user": {
+      "subject": "Your {{site_name}} admin account has been approved",
+      "title": "Your account has been approved",
+      "body": "Hi {{name}},\n\nGreat news — your admin account for {{site_name}} has been approved. You've been assigned the \"{{role}}\" role.\n\nYou can log in now with the email and password you registered with.\n\nWelcome aboard!",
+      "cta": { "text": "Open Dashboard", "url": "{{dashboard_url}}" }
+    },
+    "admin": {
+      "subject": "Admin account approved: {{email}}",
+      "body": "{{performed_by}} approved the admin account for {{email}} with the \"{{role}}\" role."
+    }
+  },
+
+  "role_modified": {
+    "user": {
+      "subject": "Your {{site_name}} admin role has changed",
+      "title": "Your role has been updated",
+      "body": "Hi {{name}},\n\nYour role in {{site_name}} has been updated by an administrator — from \"{{old_role}}\" to \"{{new_role}}\".\n\nIf you have questions about this change, please contact your administrator.",
+      "cta": { "text": "Open Dictionary", "url": "{{public_url}}" }
+    },
+    "admin": {
+      "subject": "Admin role changed: {{email}}",
+      "body": "{{performed_by}} changed the role of {{email}} from \"{{old_role}}\" to \"{{new_role}}\"."
+    }
+  },
+
+  "banned": {
+    "user": {
+      "subject": "Your {{site_name}} admin account has been suspended",
+      "title": "Your account has been suspended",
+      "body": "Hi {{name}},\n\nYour admin account on {{site_name}} has been suspended. You will not be able to log in until this is reversed.\n\nIf you believe this is a mistake, please contact an administrator."
+    },
+    "admin": {
+      "subject": "Admin account banned: {{email}}",
+      "body": "{{performed_by}} banned the admin account for {{email}}."
+    }
+  },
+
+  "deleted": {
+    "user": {
+      "subject": "Your {{site_name}} admin account has been deleted",
+      "title": "Your account has been deleted",
+      "body": "Hi {{name}},\n\nYour admin account on {{site_name}} has been permanently deleted.\n\nReason: {{reason}}\n\nIf you believe this is a mistake, please contact an administrator."
+    },
+    "admin": {
+      "subject": "Admin account deleted: {{email}}",
+      "body": "{{performed_by}} deleted the admin account for {{email}}.\n\nReason: {{reason}}"
+    }
+  },
+
+  "otp_verification": {
+    "user": {
+      "subject": "Your {{site_name}} verification code",
+      "title": "Verify your email",
+      "body": "Hi {{name}},\n\nUse the verification code below to confirm your email address and continue creating your admin account.\n\nThis code expires in {{expires_in}} and can only be used once.\n\nIf you didn't request this, you can safely ignore this email."
+    }
+  },
+
+  "password_reset": {
+    "user": {
+      "subject": "Reset your {{site_name}} admin password",
+      "title": "Reset your password",
+      "body": "Hi {{name}},\n\nWe received a request to reset your password for {{site_name}}. Use the button below to choose a new password — it expires in {{expires_in}} and can only be used once.\n\nIf you didn't request this, you can safely ignore this email — your password will stay unchanged.",
+      "cta": { "text": "Reset Password", "url": "{{reset_link}}" }
+    }
+  },
+
+  "feedback_received": {
+    "user": {
+      "subject": "We've received your feedback — {{site_name}}",
+      "title": "We've received your feedback",
+      "body": "Hi there,\n\nThanks for reaching out. We've received your feedback and will review it soon.\n\nSubject: {{subject}}\n\nThis is an automated confirmation — no reply is expected unless we follow up."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Administrator security review — local-only
+
+The approved private security patch adds migration 091 (registration proof hash and triggers), tighter account hierarchy, one-time OTP registration proof, atomic password reset and session/token revocation, audit redaction, and fail-closed malformed gate-cookie handling. This review copy is not a deployment target and does not contain real identities, credentials, registration data or audit records.
+
+Run the reproducible local setup from README.md in a fresh extracted project; its migration list includes 091 and synthetic fixture only. Never run remote migrations or contact production. Existing verified OTPs without a proof require a fresh OTP; dashboard and API must match the same protocol. No real email/Turnstile verification is needed for synthetic tests; dashboard without a gate secret stays unavailable. New user audit writes are allowlisted; historical user payloads are redacted on reading, not erased. Password/role/status changes revoke matching existing sessions and outstanding reset links atomically. A manager cannot manage another manager or admin; self-management of role/status/deletion is blocked and the last approved admin is protected. Migration 092 is a separately authorized own-session feature, described in active-devices-rollout.md.
+
+Any real rollout is separate, requires owner approval, qualified deployment review, safe migration ordering and protected rollback. No production state was changed by this candidate.

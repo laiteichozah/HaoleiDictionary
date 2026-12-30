@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Just a moment… · Haolei Admin</title>
+<link rel="icon" href="favicon_light.svg">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f8fafc; color: #0f172a;
+  }
+  @media (prefers-color-scheme: dark) { body { background: #0f172a; color: #f1f5f9; } }
+  .card { max-width: 380px; width: 100%; padding: 2rem 1.75rem; text-align: center; }
+  .logo { width: 48px; height: 48px; margin: 0 auto 1rem; display: block; }
+  h1 { font-size: 1.1rem; margin: 0 0 .5rem; }
+  p { font-size: .875rem; color: #64748b; margin: 0 0 1.5rem; line-height: 1.5; }
+  .ts-widget { display: flex; justify-content: center; min-height: 65px; }
+  .error { color: #dc2626; font-size: .82rem; margin-top: 1rem; display: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="favicon_light.svg" alt="">
+    <h1>Just a moment…</h1>
+    <p>Verifying you're human before continuing to the admin dashboard.</p>
+    <div class="ts-widget" id="ts-widget"></div>
+    <p class="error" id="ts-error">Verification failed. Please try again.</p>
+  </div>
+<script>
+(function () {
+  var API_BASE = 'https://api.example.invalid';
+  var params = new URLSearchParams(location.search);
+  var dest = params.get('dest') || '/';
+  // Only ever redirect within this same site — never to an attacker-supplied
+  // absolute/cross-origin URL via the ?dest= param.
+  if (!dest.startsWith('/') || dest.startsWith('//')) dest = '/';
+
+  var errorEl = document.getElementById('ts-error');
+  var widgetId = null;
+
+  function showError() {
+    errorEl.style.display = 'block';
+    if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+  }
+
+  function renderWidget(siteKey) {
+    function attempt() {
+      if (!window.turnstile) { setTimeout(attempt, 100); return; }
+      widgetId = window.turnstile.render('#ts-widget', {
+        sitekey: siteKey,
+        theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+        callback: function (token) {
+          fetch('/api/gate-verify', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: token }),
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              if (data && data.success) { location.href = dest; }
+              else { showError(); }
+            })
+            .catch(showError);
+        },
+        'expired-callback': showError,
+        'error-callback': showError,
+      });
+    }
+    attempt();
+  }
+
+  fetch(API_BASE + '/api/public-config')
+    .then(function (r) { return r.json(); })
+    .then(function (cfg) {
+      var siteKey = String((cfg && cfg.turnstile_site_key) || '').trim();
+      if (!siteKey) { errorEl.textContent = 'Verification is not configured. Please try again later.'; showError(); return; }
+      renderWidget(siteKey);
+    })
+    .catch(function () {
+      errorEl.textContent = 'Unable to reach verification service. Please try again later.';
+      showError();
+    });
+})();
+</script>
+</body>
+</html>

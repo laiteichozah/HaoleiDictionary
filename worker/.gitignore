@@ -1,0 +1,10 @@
+.wrangler/
+node_modules/
+migrations/data/
+.dev.vars
+
+# Private dictionary snapshot candidates (never commit)
+static-snapshot-candidate-*/
+
+static-snapshot/
+wrangler.rollout.toml

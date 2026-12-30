@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-color-theme="midnight">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Help translate English words into Mara: type the Mara word for an English word that does not have one yet. Every word is reviewed before anything is published.">
+  <meta name="theme-color" content="#f4f4fa">
+  <title>Help translate — Haolei</title>
+  <link rel="icon" href="/favicon_light.svg" id="favicon-ico" sizes="32x32 16x16">
+  <link rel="icon" type="image/svg+xml" href="/favicon_light.svg" id="favicon-svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <!-- Applies the saved look before the first paint (chrome.js wires the buttons afterwards) -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('mara_dict_theme');
+      var dark = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var root = document.documentElement;
+      if (dark) root.setAttribute('data-theme', 'dark');
+
+      var VALID_COLOR_THEMES = ['midnight','abyss','slate','forest','paper','arctic'];
+      // Themes from before the redesign map to the nearest new one, so a returning visitor keeps the feel they chose.
+      var LEGACY_THEMES = {'highland-earth':'forest','ink-brass':'slate','refined-blue':'midnight','monsoon-slate':'slate','sunrise-textile':'paper','midnight-jade':'forest','paper-ink':'paper'};
+      var ct = localStorage.getItem('mara_dict_color_theme');
+      if (LEGACY_THEMES[ct]) ct = LEGACY_THEMES[ct];
+      if (VALID_COLOR_THEMES.indexOf(ct) === -1) ct = 'midnight';
+      root.setAttribute('data-color-theme', ct);
+
+      var metaEl = document.querySelector('meta[name="theme-color"]');
+      if (metaEl) metaEl.content = getComputedStyle(root).getPropertyValue('--bg').trim() || metaEl.content;
+
+      var suffix = dark ? 'dark' : 'light';
+      var fIco = document.getElementById('favicon-ico');
+      var fSvg = document.getElementById('favicon-svg');
+      if (fIco) fIco.href = '/favicon_' + suffix + '.svg';
+      if (fSvg) fSvg.href = '/favicon_' + suffix + '.svg';
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ── Top Navigation ── -->
+  <nav class="topnav" role="navigation" aria-label="Main">
+    <div class="container topnav-inner">
+      <a href="/" class="topnav-brand">
+        <span class="topnav-logo"><img id="nav-logo-img" src="/favicon_light.svg" alt="" width="38" height="38"></span>
+        <span class="topnav-name">Haolei</span>
+      </a>
+
+      <div class="topnav-actions">
+        <div class="topnav-links">
+          <a href="/" class="topnav-link">Home</a>
+          <a href="/about.html" class="topnav-link">About</a>
+          <a href="/help-translate" class="topnav-link active">Help translate</a>
+          <a href="/feedback.html" class="topnav-link">Feedback</a>
+        </div>
+
+        <!-- Donate (heart) -->
+        <a href="https://example.invalid/donate" class="topnav-donate" target="_blank" rel="noopener noreferrer" aria-label="Donate" title="Donate">
+          <svg class="topnav-donate-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span class="topnav-donate-label">Donate</span>
+        </a>
+
+        <!-- Dark / light -->
+        <button id="theme-toggle" class="theme-toggle" data-theme-toggle role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle dark/light mode">
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <!-- Appearance: dark mode + the six colour themes of the app -->
+        <div class="theme-picker">
+          <button type="button" id="theme-picker-btn" class="theme-toggle" aria-label="Appearance" aria-haspopup="true" aria-expanded="false" aria-controls="theme-picker-panel" title="Appearance">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </button>
+          <div id="theme-picker-panel" class="theme-picker-panel hidden" role="group" aria-label="Appearance">
+            <p class="theme-picker-title">Appearance</p>
+            <button type="button" class="theme-mode-row" data-theme-toggle role="switch" aria-checked="false">
+              <span>Dark mode</span><span class="theme-switch" aria-hidden="true"></span>
+            </button>
+            <p class="theme-picker-title">Colour theme</p>
+            <div role="radiogroup" aria-label="Colour theme">
+              <button type="button" class="theme-swatch-btn" data-color-theme="midnight" role="radio" aria-checked="false">
+                <span class="theme-swatch-dot theme-swatch-dot--midnight"></span>Midnight
+                <svg class="theme-swatch-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="theme-swatch-btn" data-color-theme="abyss" role="radio" aria-checked="false">
+                <span class="theme-swatch-dot theme-swatch-dot--abyss"></span>Abyss
+                <svg class="theme-swatch-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="theme-swatch-btn" data-color-theme="slate" role="radio" aria-checked="false">
+                <span class="theme-swatch-dot theme-swatch-dot--slate"></span>Slate
+                <svg class="theme-swatch-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="theme-swatch-btn" data-color-theme="forest" role="radio" aria-checked="false">
+                <span class="theme-swatch-dot theme-swatch-dot--forest"></span>Forest
+                <svg class="theme-swatch-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="theme-swatch-btn" data-color-theme="paper" role="radio" aria-checked="false">
+                <span class="theme-swatch-dot theme-swatch-dot--paper"></span>Paper
+                <svg class="theme-swatch-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="theme-swatch-btn" data-color-theme="arctic" role="radio" aria-checked="false">
+                <span class="theme-swatch-dot theme-swatch-dot--arctic"></span>Arctic
+                <svg class="theme-swatch-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="offline-badge" class="offline-badge hidden" role="status" aria-live="polite">
+          <span class="offline-dot"></span>Offline
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Main Content ── -->
+  <main class="main">
+    <div class="container">
+      <article class="about-page" id="ht-root">
+
+        <h1 class="about-heading">Help translate</h1>
+        <p class="about-lead">
+          Many English words in the dictionary do not have a Mara word yet. If you speak Mara, you can help: you are shown an
+          English word, and you type the Mara word, or press &ldquo;I don&rsquo;t know&rdquo;.
+        </p>
+
+        <noscript>
+          <section class="about-section">
+            <p>Help translate needs JavaScript. Please turn it on in your browser and reload this page.</p>
+          </section>
+        </noscript>
+
+        <!-- Loading -->
+        <section class="about-section ht-panel" id="ht-loading" aria-live="polite">
+          <p>Loading&hellip;</p>
+        </section>
+
+        <!-- Switched off (the API says help_translate is false) -->
+        <section class="about-section ht-panel hidden" id="ht-off">
+          <h2 class="about-section-title">Not open right now</h2>
+          <p>
+            Help translate is not open at the moment. Please come back later. In the meantime you can
+            <a href="/feedback.html">send feedback</a>, or suggest a word or a correction on any word&rsquo;s page.
+          </p>
+          <div class="about-actions">
+            <a href="/" class="about-btn">Search the dictionary</a>
+          </div>
+        </section>
+
+        <!-- Before the first word: what happens to a word, and the agreement (version v1, see help-translate.js) -->
+        <section class="about-section ht-panel hidden" id="ht-consent">
+          <h2 class="about-section-title">Before you start</h2>
+          <ul class="ht-list">
+            <li>You are shown English words that have no Mara word yet. Type the Mara word if you know it. If you do not, press &ldquo;I don&rsquo;t know&rdquo;.</li>
+            <li>You never see what other people typed.</li>
+            <li>Nothing is published automatically. When different people send the same word, the project&rsquo;s reviewers check it, and they may correct it or reject it.</li>
+          </ul>
+          <div class="ht-consent" id="ht-consent-text">
+            <p>
+              I am sending Mara words of my own free will and without payment. I understand that the project&rsquo;s reviewers may read,
+              edit and reject what I send. I give Haolei a non-exclusive, royalty-free licence to use, edit, and publish what I send as part
+              of the dictionary, as in section 4 of the <a href="/terms.html">Terms of Use</a>, and I confirm that the words I send are my own
+              and do not infringe the rights of anyone else.
+            </p>
+          </div>
+          <label class="ht-check" for="ht-agree">
+            <input type="checkbox" id="ht-agree" aria-describedby="ht-consent-text">
+            I agree
+          </label>
+          <p class="ht-small">
+            What is kept: the word you type, with a one-way fingerprint of a random code stored in this browser &mdash; no name, no email,
+            no account. Counts of requests per network and per browser are kept only as one-way fingerprints and are deleted after about
+            two days. See the <a href="/privacy.html">Privacy Policy</a>.
+          </p>
+          <div class="about-actions">
+            <button type="button" id="ht-begin" class="about-btn" disabled>Start</button>
+          </div>
+        </section>
+
+        <!-- One word at a time -->
+        <section class="about-section ht-panel hidden" id="ht-task">
+          <p class="ht-kicker">Translate this English word into Mara</p>
+          <h2 class="ht-headword" id="ht-headword" lang="en"></h2>
+          <p class="ht-pos hidden" id="ht-pos"></p>
+          <p class="ht-def hidden" id="ht-def"></p>
+          <p class="ht-example hidden" id="ht-example"></p>
+
+          <div id="ht-message" class="hidden" role="status" aria-live="polite"></div>
+
+          <form id="ht-form" novalidate>
+            <div class="suggest-field">
+              <label for="ht-input">The Mara word</label>
+              <input id="ht-input" type="text" lang="mrh" maxlength="120" autocomplete="off" autocapitalize="none"
+                     autocorrect="off" spellcheck="false" placeholder="Type the Mara word" aria-describedby="ht-input-help">
+              <p class="ht-small" id="ht-input-help">
+                Mara letters: a, â, aw, y, b, ch, d, e, f, h, i, k, l, m, n, ng, o, ô, p, r, s, t, u, v, z. If there is more than one way
+                to say it, separate them with commas. You can add a note in brackets ( ).
+              </p>
+            </div>
+            <div class="ht-letters" role="group" aria-label="Insert a letter">
+              <button type="button" class="ht-letter" data-letter="â" aria-label="Insert the letter â">â</button>
+              <button type="button" class="ht-letter" data-letter="ô" aria-label="Insert the letter ô">ô</button>
+            </div>
+            <div class="about-actions">
+              <button type="submit" id="ht-send" class="about-btn">Send</button>
+              <button type="button" id="ht-skip" class="about-btn">I don&rsquo;t know</button>
+            </div>
+          </form>
+          <p class="ht-small" id="ht-count"></p>
+        </section>
+
+        <!-- Nothing to show -->
+        <section class="about-section ht-panel hidden" id="ht-empty">
+          <h2 class="about-section-title">Thank you</h2>
+          <p id="ht-empty-text"></p>
+          <div class="about-actions">
+            <a href="/" class="about-btn">Search the dictionary</a>
+          </div>
+        </section>
+
+        <!-- Network or server trouble -->
+        <section class="about-section ht-panel hidden" id="ht-error">
+          <h2 class="about-section-title">Something went wrong</h2>
+          <p id="ht-error-text"></p>
+          <div class="about-actions">
+            <button type="button" id="ht-retry" class="about-btn">Try again</button>
+          </div>
+        </section>
+
+        <p class="ht-small ht-forget">
+          <button type="button" id="ht-forget" class="ht-link">Forget this browser</button>
+          removes the random code and your agreement from this device.
+        </p>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- ── Back to Top ── -->
+  <a href="#" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </a>
+
+  <!-- ── Footer ── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <!-- Brand -->
+        <div class="footer-brand-col">
+          <div class="footer-logo" aria-label="Haolei">
+            <img id="footer-logo-img" class="footer-logo-img" src="/favicon_light.svg" alt="Haolei logo" width="30" height="30">
+            <span>Haolei</span>
+          </div>
+          <p class="footer-tagline">
+            Keep the Mara voice alive. Explore, learn, and celebrate the Mara language.<br>
+            An open English&ndash;Mara dictionary and digital resource for learners, speakers, and researchers.
+          </p>
+          <a href="/feedback.html" class="footer-feedback-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Send feedback
+          </a>
+          <a href="/help-translate" class="footer-feedback-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            Help translate
+          </a>
+        </div>
+        <!-- Link groups -->
+        <div class="footer-links-grid">
+          <div class="footer-link-group">
+            <p class="footer-group-title">Navigation</p>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/about.html">About</a></li>
+              <li><a href="/browse/en">Browse English words</a></li>
+              <li><a href="/browse/mrh">Browse Mara words</a></li>
+            </ul>
+          </div>
+          <div class="footer-link-group">
+            <p class="footer-group-title">Legal</p>
+            <ul>
+              <li><a href="/privacy.html">Privacy Policy</a></li>
+              <li><a href="/app-privacy.html">App Privacy Policy</a></li>
+              <li><a href="/terms.html">Terms of Use</a></li>
+              <li><a href="/links-disclaimer.html">External Links Disclaimer</a></li>
+            </ul>
+          </div>
+          <div class="footer-link-group">
+            <p class="footer-group-title">Support</p>
+            <ul>
+              <li><a href="/help-translate">Help translate</a></li>
+              <li><a href="/feedback.html">Feedback</a></li>
+              <li><a href="/donate">Donate</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          <span class="desktop-copy">&copy; 2026 <a href="https://project.example.invalid" target="_blank" rel="noopener noreferrer">Mara Language Preservation (MLP)</a>. All rights reserved.</span>
+          <span class="mobile-copy">&copy; 2026 <a href="https://project.example.invalid" target="_blank" rel="noopener noreferrer">MLP</a>. All rights reserved.</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Phone navigation: a floating glass pill (the app's navigation bar) ── -->
+  <nav class="bottomnav" aria-label="Primary">
+    <a href="/" class="bottomnav-link">
+      <span class="bottomnav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span><span class="bottomnav-label">Home</span>
+    </a>
+    <a href="/#alphabet-browser" class="bottomnav-link">
+      <span class="bottomnav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span><span class="bottomnav-label">Browse</span>
+    </a>
+    <a href="/about.html" class="bottomnav-link">
+      <span class="bottomnav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span><span class="bottomnav-label">About</span>
+    </a>
+    <a href="/feedback.html" class="bottomnav-link">
+      <span class="bottomnav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span><span class="bottomnav-label">Feedback</span>
+    </a>
+    <button type="button" id="bottomnav-look" class="bottomnav-link" aria-haspopup="true" aria-expanded="false" aria-controls="theme-picker-panel">
+      <span class="bottomnav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4c2.8 0 5-2.2 5-5 0-4.4-4-8-9-8zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></span><span class="bottomnav-label">Theme</span>
+    </button>
+  </nav>
+
+  <script src="/help-translate.js"></script>
+  <script src="/chrome.js"></script>
+</body>
+</html>

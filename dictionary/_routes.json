@@ -1,0 +1,31 @@
+{
+  "include": [
+    "/web-api/*",
+    "/word/*",
+    "/browse/*",
+    "/sitemap.xml",
+    "/sitemap/*",
+    "/sitemap-pages.xml",
+    "/",
+    "/index.html",
+    "/about",
+    "/about.html",
+    "/app-privacy",
+    "/app-privacy.html",
+    "/donate",
+    "/donate.html",
+    "/feedback",
+    "/feedback.html",
+    "/help-translate",
+    "/help-translate.html",
+    "/links-disclaimer",
+    "/links-disclaimer.html",
+    "/privacy",
+    "/privacy.html",
+    "/terms",
+    "/terms.html",
+    "/404.html"
+  ],
+  "version": 1,
+  "exclude": []
+}

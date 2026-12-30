@@ -1,0 +1,16 @@
+# Search engines may index the public word pages; automated AI collection is not authorized.
+User-agent: GPTBot
+User-agent: Google-Extended
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Meta-WebIndexer
+User-agent: Bytespider
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: *
+Allow: /
+Disallow: /web-api/
+
+Sitemap: https://dic.example.invalid/sitemap.xml

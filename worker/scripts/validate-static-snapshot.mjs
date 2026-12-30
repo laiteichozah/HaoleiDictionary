@@ -1,0 +1,15 @@
+import {readFileSync,readdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import path from 'node:path';
+const [dir]=process.argv.slice(2);
+if(!dir)throw Error('Candidate directory required');
+const m=JSON.parse(readFileSync(path.join(dir,'snapshot-manifest.json'),'utf8'));
+if(m.format!==3||!Number.isSafeInteger(m.version)||m.version<1||m.version>999999999||!Number.isSafeInteger(m.entries)||m.entries<1||!Number.isSafeInteger(m.bytes)||m.bytes<1||m.bytes>25*1024*1024||!Number.isFinite(Date.parse(m.data_updated_at)))throw Error('Invalid manifest');
+const name='snapshot-v'+m.version+'.json.gz';
+if(readdirSync(dir).sort().join(',')!==[name,'snapshot-manifest.json'].sort().join(','))throw Error('Unexpected candidate contents');
+const file=readFileSync(path.join(dir,name));
+if(file.length!==m.bytes||createHash('sha256').update(file).digest('hex')!==m.sha256)throw Error('Corrupt snapshot');
+const data=JSON.parse(gunzipSync(file,{maxOutputLength:128*1024*1024}));
+if(data.version!==m.version||data.data_updated_at!==m.data_updated_at||data.entries.length!==m.entries||data.entries.some((e,i)=>!Number.isInteger(e.id)||(i&&e.id<=data.entries[i-1].id)||typeof e.english_word!=='string'||!Array.isArray(e.meanings)))throw Error('Invalid snapshot contract');
+console.log('Verified '+m.entries+' entries, v'+m.version+', '+m.bytes+' bytes.');

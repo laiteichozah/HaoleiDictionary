@@ -1,0 +1,68 @@
+name = "haolei-dictionary-example"
+main = "src/worker.js"
+compatibility_date = "2024-12-01"
+
+# Local review only: there are no public routes or real Cloudflare resource IDs.
+# Configure your own deployment independently after approval and licensing review.
+workers_dev = false
+# Version-specific previews disabled to keep maintenance and crawler guards authoritative.
+preview_urls = false
+
+# KEEP THIS LINE once [vars] exists below. Without it `wrangler deploy` makes the deployed variables match this file and
+# DELETES the ones set in the Cloudflare dashboard (TURNSTILE_SITE_KEY, RESEND_FROM_EMAIL, LOG_REQUESTS ...). Secrets are
+# never affected. Variables listed in [vars] still win over a dashboard variable of the same name.
+keep_vars = true
+
+# R2-free snapshot: regenerate outside the Worker only when approved corpus changes.
+[triggers]
+crons = []
+
+# Private API policy, legacy mobile compatibility and inert previous snapshot tunables.
+[vars]
+DICTIONARY_API_PRIVATE = "1"
+DICTIONARY_LEGACY_MOBILE_SYNC = "1"
+DICTIONARY_SYNC_LIMITS = "1"
+SNAPSHOT_CHUNK = "1000"
+SNAPSHOT_MAX_PARTS = "60"
+
+# Required for suggestion form protection:
+# npx wrangler secret put TURNSTILE_SECRET
+# TURNSTILE_SITE_KEY is set as a plain variable in the Cloudflare Dashboard
+
+# ── D1 Database Binding ──
+# After creating your D1 database, paste the real database_id below.
+# Create your own database only after explicit deployment approval.
+[[d1_databases]]
+binding = "DB"
+database_name = "haolei-local-example"
+database_id = "00000000-0000-4000-8000-000000000001" # local example only; supply your own D1 id before authorized deployment
+
+# R2 is intentionally not bound; static assets are configured below.
+# Public API cache misses from explicitly identified high-volume Meta crawlers only.
+# This namespace must be unique to this Worker in the account. Counters are per location.
+[[ratelimits]]
+name = "DICTIONARY_CRAWLERS"
+namespace_id = "100001" # example namespace; assign your own
+simple = { limit = 60, period = 60 }
+
+# Candidate namespace: verify account-wide uniqueness before deployment.
+[[ratelimits]]
+name = "DICTIONARY_API_LIMIT"
+namespace_id = "100002" # example namespace; assign your own
+simple = { limit = 60, period = 60 }
+
+# Refresh/download and incremental reads have independent quotas. Per-colo counters.
+[[ratelimits]]
+name = "DICTIONARY_SNAPSHOT_LIMIT"
+namespace_id = "100003" # example namespace; assign your own
+simple = { limit = 3, period = 60 }
+
+[[ratelimits]]
+name = "DICTIONARY_DELTA_LIMIT"
+namespace_id = "100004" # example namespace; assign your own
+simple = { limit = 20, period = 60 }
+
+[assets]
+directory = "./static-snapshot"
+binding = "STATIC_SNAPSHOTS"
+run_worker_first = true

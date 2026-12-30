@@ -1,0 +1,359 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light" data-color-theme="midnight">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Haolei Android app privacy policy — what stays on your phone, what is sent to the server, and what the app never does.">
+  <meta name="theme-color" content="#f4f4fa">
+  <title>Android App Privacy Policy — Haolei</title>
+  <link rel="icon" href="/favicon_light.svg" id="favicon-ico" sizes="32x32 16x16">
+  <link rel="icon" type="image/svg+xml" href="/favicon_light.svg" id="favicon-svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Applies the saved look before the first paint (chrome.js wires the buttons afterwards) -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('mara_dict_theme');
+      var dark = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var root = document.documentElement;
+      if (dark) root.setAttribute('data-theme', 'dark');
+
+      var VALID_COLOR_THEMES = ['midnight','abyss','slate','forest','paper','arctic'];
+      // Themes from before the redesign map to the nearest new one, so a returning visitor keeps the feel they chose.
+      var LEGACY_THEMES = {'highland-earth':'forest','ink-brass':'slate','refined-blue':'midnight','monsoon-slate':'slate','sunrise-textile':'paper','midnight-jade':'forest','paper-ink':'paper'};
+      var ct = localStorage.getItem('mara_dict_color_theme');
+      if (LEGACY_THEMES[ct]) ct = LEGACY_THEMES[ct];
+      if (VALID_COLOR_THEMES.indexOf(ct) === -1) ct = 'midnight';
+      root.setAttribute('data-color-theme', ct);
+
+      var metaEl = document.querySelector('meta[name="theme-color"]');
+      if (metaEl) metaEl.content = getComputedStyle(root).getPropertyValue('--bg').trim() || metaEl.content;
+
+      var suffix = dark ? 'dark' : 'light';
+      var fIco = document.getElementById('favicon-ico');
+      var fSvg = document.getElementById('favicon-svg');
+      if (fIco) fIco.href = '/favicon_' + suffix + '.svg';
+      if (fSvg) fSvg.href = '/favicon_' + suffix + '.svg';
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ── Top Navigation ── -->
+  <nav class="topnav" role="navigation" aria-label="Main">
+    <div class="container topnav-inner">
+      <a href="/" class="topnav-brand">
+        <span class="topnav-logo"><img id="nav-logo-img" src="/favicon_light.svg" alt="" width="38" height="38"></span>
+        <span class="topnav-name">Haolei</span>
+      </a>
+
+      <div class="topnav-actions">
+        <div class="topnav-links">
+          <a href="/" class="topnav-link">Home</a>
+          <a href="/about.html" class="topnav-link">About</a>
+          <a href="/help-translate" class="topnav-link">Help translate</a>
+          <a href="/feedback.html" class="topnav-link">Feedback</a>
+        </div>
+
+        <!-- Donate (heart) -->
+        <a href="https://example.invalid/donate" class="topnav-donate" target="_blank" rel="noopener noreferrer" aria-label="Donate" title="Donate">
+          <svg class="topnav-donate-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span class="topnav-donate-label">Donate</span>
+        </a>
+
+        <!-- Dark / light -->
+        <button id="theme-toggle" class="theme-toggle" data-theme-toggle role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle dark/light mode">
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <!-- Appearance: dark mode + the six colour themes of the app -->
+        <div class="theme-picker">
+          <button type="button" id="theme-picker-btn" class="theme-toggle" aria-label="Appearance" aria-haspopup="true" aria-expanded="false" aria-controls="theme-picker-panel" title="Appearance">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </button>
+          <div id="theme-picker-panel" class="theme-picker-panel hidden" role="group" aria-label="Appearance">
+            <p class="theme-picker-title">Appearance</p>
+            <button type="button" class="theme-mode-row" data-theme-toggle role="switch" aria-checked="false">
+              <span>Dark mode</span><span class="theme-switch" aria-hidden="true"></span>
+            </button>
+            <p class="theme-picker-title">Colour theme</p>
+            <div role="radiogroup" aria-label="Colour theme">
+              <button type="button" class="theme-swatch-btn" data-color-theme="midnight" role="radio" aria-checked="false">
+                <span class="theme-swatch-dot theme-swatch-dot--midnight"></span>Midnight
+                <svg class="theme-swatch-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="theme-swatch-btn" data-color-theme="abyss" role="radio" aria-checked="false">
+                <span class="theme-swatch-dot theme-swatch-dot--abyss"></span>Abyss
+                <svg class="theme-swatch-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="theme-swatch-btn" data-color-theme="slate" role="radio" aria-checked="false">
+                <span class="theme-swatch-dot theme-swatch-dot--slate"></span>Slate
+                <svg class="theme-swatch-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="theme-swatch-btn" data-color-theme="forest" role="radio" aria-checked="false">
+                <span class="theme-swatch-dot theme-swatch-dot--forest"></span>Forest
+                <svg class="theme-swatch-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="theme-swatch-btn" data-color-theme="paper" role="radio" aria-checked="false">
+                <span class="theme-swatch-dot theme-swatch-dot--paper"></span>Paper
+                <svg class="theme-swatch-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="theme-swatch-btn" data-color-theme="arctic" role="radio" aria-checked="false">
+                <span class="theme-swatch-dot theme-swatch-dot--arctic"></span>Arctic
+                <svg class="theme-swatch-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="offline-badge" class="offline-badge hidden" role="status" aria-live="polite">
+          <span class="offline-dot"></span>Offline
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Main Content ── -->
+  <main class="main">
+    <div class="container">
+      <article class="about-page">
+        <h1 class="about-heading">Android App Privacy Policy</h1>
+        <p class="about-lead">
+          Haolei is a free English &#8644; Mara dictionary for Android. It works offline,
+          has no accounts, and shows no ads. This policy applies to the Android app
+          &ldquo;Haolei English &lt;=&gt; Mara Dictionary&rdquo; (package
+          <code style="background:var(--bg-subtle);padding:1px 6px;border-radius:4px;font-size:13px;">org.example.haolei</code>).
+          For this website, see the <a href="/privacy.html">website privacy policy</a>.
+        </p>
+        <p style="font-size:13px;color:var(--text-3);margin-top:-16px;margin-bottom:32px;">
+          Last updated: <strong>13 November 2026</strong>
+        </p>
+
+        <section class="about-section">
+          <h2 class="about-section-title">What stays on your phone</h2>
+          <p>
+            Your favorites, vocabulary lists, search history, recently viewed words, study
+            progress, streaks and settings are stored only on your phone. Haolei has no
+            accounts and does not upload any of this.
+          </p>
+          <p style="margin-top:12px;">
+            If you choose <strong>Settings &gt; Back up my data</strong>, Haolei writes a file
+            to a location you pick. It is not copied anywhere else by Haolei, so keep it
+            somewhere you trust. The dictionary itself is not included in the file.
+          </p>
+        </section>
+
+        <section class="about-section">
+          <h2 class="about-section-title">What is sent over the internet</h2>
+          <p>
+            All connections use HTTPS and go to one server, <code style="background:var(--bg-subtle);padding:1px 6px;border-radius:4px;font-size:13px;">api.example.invalid</code>,
+            run by the Haolei project.
+          </p>
+          <ul class="about-list about-list-plain" style="margin-top:12px;">
+            <li>
+              <strong>Dictionary updates.</strong> Haolei asks the server whether words were
+              added, corrected or removed and downloads the changes. Like any web request this
+              reveals your IP address to the server. No account, device identifier or search
+              text is included. The Haolei server does not keep a log that contains your IP
+              address: its request log records only a random request number, the kind and
+              address of the request (without anything you typed), the result and how long it
+              took. Cloudflare, which delivers the connection, necessarily sees your IP address
+              and may keep standard connection logs for security, as described in
+              <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare&rsquo;s Privacy Policy</a>.
+            </li>
+            <li>
+              <strong>Suggestions.</strong> Only when you press <strong>Send</strong> on the
+              suggestion form, the words and notes you typed are sent to the server together
+              with a random code that Haolei made when it was installed. The code is not an
+              account, contains nothing about you or your phone, is excluded from backups, and
+              is never sent with dictionary updates. It lets the server limit abuse and lets
+              this installation check on the state of its own suggestion. The server stores
+              only a one-way fingerprint (SHA-256) of the code, so it cannot read the code
+              back, and it does not store your IP address, location or device details with the
+              suggestion. To limit abuse it also counts how often a network address and an
+              installation send, using keyed one-way fingerprints that are deleted after about
+              two days. People review suggestions before anything is published; nothing is
+              published automatically. A suggestion is kept until a reviewer deletes it.
+            </li>
+            <li>
+              <strong>The About screen.</strong> When the app starts, with the background
+              dictionary update, and when you open <strong>Settings &gt; About Haolei</strong>,
+              Haolei asks the same server for the list of credits, contributors and partners
+              (names, roles, links and small pictures) and keeps it on your phone so the screen
+              works offline. Like any web request this reveals your IP address to the server. No
+              account, device identifier, install code or search text is included.
+            </li>
+          </ul>
+          <p style="margin-top:12px;">Nothing else leaves your phone.</p>
+        </section>
+
+        <section class="about-section">
+          <h2 class="about-section-title">What Haolei does not use</h2>
+          <p>
+            No analytics, no advertising, no tracking or crash-reporting services, and no
+            advertising ID. Haolei does not ask for your location, contacts, microphone,
+            camera or files. It shares nothing with advertisers or data brokers.
+          </p>
+        </section>
+
+        <section class="about-section">
+          <h2 class="about-section-title">Quick Lookup</h2>
+          <p>
+            Quick Lookup is off until you turn it on. When you select a word and choose
+            &ldquo;Look up in Haolei&rdquo;, share text to Haolei, or copy a word and tap the
+            Look up tile or shortcut, Haolei checks that word against the dictionary
+            <strong>on your phone</strong> and shows the result. The word is never uploaded,
+            logged or kept, and no clipboard history is made. Links, e-mail addresses,
+            numbers and anything an app marks as sensitive (for example a password
+            manager&rsquo;s copy) are ignored.
+          </p>
+          <p style="margin-top:12px;">
+            Android only lets the app you are using read the clipboard, so Haolei looks up
+            when you ask; it does not watch the clipboard in the background. The optional
+            floating popup uses Android&rsquo;s &ldquo;Display over other apps&rdquo;
+            permission only to draw the small result card, and only after you grant it from
+            Haolei&rsquo;s own explanation page.
+          </p>
+        </section>
+
+        <section class="about-section">
+          <h2 class="about-section-title">Notifications</h2>
+          <p>
+            Haolei can show three kinds of notification: a study (review) reminder, a notice
+            when new dictionary words arrive, and the Quick Lookup shortcut. They are
+            generated on your phone. You can refuse the permission or turn each kind off in
+            Android&rsquo;s settings; nothing else in the app depends on them.
+          </p>
+        </section>
+
+        <section class="about-section">
+          <h2 class="about-section-title">Children</h2>
+          <p>
+            Haolei is a dictionary for general audiences and is not directed at children
+            under 13. It collects no personal information from anyone, including children.
+          </p>
+        </section>
+
+        <section class="about-section">
+          <h2 class="about-section-title">Your choices</h2>
+          <ul class="about-list about-list-plain" style="margin-top:4px;">
+            <li>Delete everything Haolei stores on your phone by clearing its storage or uninstalling it.</li>
+            <li>Don&rsquo;t press Send in the suggestion form and nothing is ever sent to the project besides the update requests above.</li>
+            <li>
+              To ask the project to delete a suggestion you sent, use the
+              <a href="https://dic.example.invalid/feedback">feedback page</a> and describe it (the
+              words you sent and roughly when). Suggestions from the app carry no name or e-mail
+              address, so a reviewer can only find yours from what you tell us.
+            </li>
+          </ul>
+        </section>
+
+        <section class="about-section">
+          <h2 class="about-section-title">Changes and contact</h2>
+          <p>
+            If this policy changes, the date above changes and the in-app Privacy screen is
+            updated in the same release.
+          </p>
+          <p style="margin-top:12px;">
+            Questions: <a href="https://dic.example.invalid/feedback">https://dic.example.invalid/feedback</a>
+            &middot; Website: <a href="https://dic.example.invalid/">https://dic.example.invalid/</a>
+          </p>
+        </section>
+
+</article>
+    </div>
+  </main>
+
+  <!-- ── Back to Top ── -->
+  <a href="#" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </a>
+
+  <!-- ── Footer ── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <!-- Brand -->
+        <div class="footer-brand-col">
+          <div class="footer-logo" aria-label="Haolei">
+            <img id="footer-logo-img" class="footer-logo-img" src="/favicon_light.svg" alt="Haolei logo" width="30" height="30">
+            <span>Haolei</span>
+          </div>
+          <p class="footer-tagline">
+            Keep the Mara voice alive. Explore, learn, and celebrate the Mara language.<br>
+            An open English&ndash;Mara dictionary and digital resource for learners, speakers, and researchers.
+          </p>
+          <a href="/feedback.html" class="footer-feedback-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Send feedback
+          </a>
+          <a href="/help-translate" class="footer-feedback-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            Help translate
+          </a>
+        </div>
+        <!-- Link groups -->
+        <div class="footer-links-grid">
+          <div class="footer-link-group">
+            <p class="footer-group-title">Navigation</p>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/about.html">About</a></li>
+              <li><a href="/browse/en">Browse English words</a></li>
+              <li><a href="/browse/mrh">Browse Mara words</a></li>
+            </ul>
+          </div>
+          <div class="footer-link-group">
+            <p class="footer-group-title">Legal</p>
+            <ul>
+              <li><a href="/privacy.html">Privacy Policy</a></li>
+              <li><a href="/app-privacy.html">App Privacy Policy</a></li>
+              <li><a href="/terms.html">Terms of Use</a></li>
+              <li><a href="/links-disclaimer.html">External Links Disclaimer</a></li>
+            </ul>
+          </div>
+          <div class="footer-link-group">
+            <p class="footer-group-title">Support</p>
+            <ul>
+              <li><a href="/help-translate">Help translate</a></li>
+              <li><a href="/feedback.html">Feedback</a></li>
+              <li><a href="/donate">Donate</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          <span class="desktop-copy">&copy; 2026 <a href="https://project.example.invalid" target="_blank" rel="noopener noreferrer">Mara Language Preservation (MLP)</a>. All rights reserved.</span>
+          <span class="mobile-copy">&copy; 2026 <a href="https://project.example.invalid" target="_blank" rel="noopener noreferrer">MLP</a>. All rights reserved.</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Phone navigation: a floating glass pill (the app's navigation bar) ── -->
+  <nav class="bottomnav" aria-label="Primary">
+    <a href="/" class="bottomnav-link">
+      <span class="bottomnav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span><span class="bottomnav-label">Home</span>
+    </a>
+    <a href="/#alphabet-browser" class="bottomnav-link">
+      <span class="bottomnav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span><span class="bottomnav-label">Browse</span>
+    </a>
+    <a href="/about.html" class="bottomnav-link">
+      <span class="bottomnav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span><span class="bottomnav-label">About</span>
+    </a>
+    <a href="/feedback.html" class="bottomnav-link">
+      <span class="bottomnav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span><span class="bottomnav-label">Feedback</span>
+    </a>
+    <button type="button" id="bottomnav-look" class="bottomnav-link" aria-haspopup="true" aria-expanded="false" aria-controls="theme-picker-panel">
+      <span class="bottomnav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4c2.8 0 5-2.2 5-5 0-4.4-4-8-9-8zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></span><span class="bottomnav-label">Theme</span>
+    </button>
+  </nav>
+
+  <script src="/chrome.js"></script>
+</body>
+</html>

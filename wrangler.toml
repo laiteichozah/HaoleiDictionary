@@ -1,0 +1,7 @@
+name = "haolei-pages-example"
+pages_build_output_dir = "dictionary"
+compatibility_date = "2024-12-01"
+
+[[services]]
+binding = "API"
+service = "haolei-dictionary-example"

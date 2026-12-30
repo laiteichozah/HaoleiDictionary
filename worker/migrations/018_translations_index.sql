@@ -1,0 +1,15 @@
+-- 018: index on translations(meaning_id). ADDITIVE ONLY.
+--
+-- Before running on production: take a D1 Time Travel bookmark
+--   npx wrangler d1 time-travel info lexica
+-- Idempotent (IF NOT EXISTS): safe to run twice. Takes well under a second (the table holds a few thousand rows).
+-- Rollback: 018_translations_index.down.sql
+--
+-- WHY. `translations.meaning_id` is a foreign key to meanings(id) ON DELETE CASCADE, and it was the only child table of
+-- `meanings` without an index (examples has idx_examples_meaning_id, meaning_labels has its primary key). The table was
+-- empty, so nobody noticed. SQLite looks up child rows through that column on EVERY insert into meanings (when the
+-- statement has triggers, as ours have: migration 014), on every delete of a meaning (the cascade) and on every
+-- "does this translation exist" check. Without the index each of those scans the whole table, so filling it with
+-- 41,000 rows made a 2,000-word import read 423 million rows and keep the database busy for 100 seconds.
+-- With the index each lookup is a handful of reads, and editors saving a word in the dashboard stay fast.
+CREATE INDEX IF NOT EXISTS idx_translations_meaning_id ON translations(meaning_id);

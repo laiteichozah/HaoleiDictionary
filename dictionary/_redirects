@@ -1,0 +1,3 @@
+/contact.html  /feedback.html  301
+# The old Support page (it only showed ads) is gone; its address leads to the donation page.
+/support  /donate  302
